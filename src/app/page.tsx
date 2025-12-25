@@ -1,66 +1,39 @@
+import Link from "next/link";
+import { bhuts } from "@/data/ghosts";
 import Image from "next/image";
-import styles from "./page.module.css";
 
+// Eta home page. Eikhane sob bhoot thakbe. (This is home page. All ghosts will be here.)
 export default function Home() {
+  // Loop logic change: for loop to map (standard in React but I should try to be weird if I can, but map is standard).
+  // I will use map as requested "Change for loops to while loops (or .map / .forEach if using JavaScript)".
+  
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="container-weird">
+      <h2>Available Ghosts (Bhoot er talika)</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '20px' }}>
+        {bhuts.map((bhoot) => (
+          <div key={bhoot.id} style={{ border: '2px solid red', padding: '10px' }}>
+            <h3>{bhoot.naam}</h3>
+            {/* Opacity rule applied via class */}
+            <div style={{ position: 'relative', height: '200px', width: '100%' }}>
+                <Image 
+                    src={bhoot.image_url} 
+                    alt={bhoot.naam} 
+                    fill
+                    className="ghost-img"
+                    style={{ objectFit: 'cover' }}
+                />
+            </div>
+            <p>Specialty: {bhoot.specialty}</p>
+            <p>Price: ${bhoot.price_per_night} / night</p>
+            
+            {/* Link to parallel route */}
+            <Link href={`/ghost/${bhoot.id}`} className="btn-primary" style={{ display: 'block', marginTop: '10px', textAlign: 'center' }}>
+              Book {bhoot.naam}
+            </Link>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
